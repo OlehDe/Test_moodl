@@ -108,6 +108,14 @@ def _mark_questions(data):
             q['text'] = _mark_html(q['text'])
         if isinstance(q.get('options'), list):
             q['options'] = [_mark_html(o) for o in q['options']]
+        if isinstance(q.get('pairs'), list):
+            for idx, p in enumerate(q['pairs']):
+                if isinstance(p, dict):
+                    p.setdefault('idx', idx)
+                    if 'left' in p:
+                        p['left'] = _mark_html(p['left'])
+                    if 'right' in p:
+                        p['right'] = _mark_html(p['right'])
         c = q.get('correct')
         if isinstance(c, list):
             q['correct'] = [_mark_html(x) for x in c]
@@ -289,9 +297,12 @@ def submit_test(filename):
             pairs = question['pairs']
             all_correct = True
             user_pairs = {}
-            for pair in pairs:
+            for idx, pair in enumerate(pairs):
+                pidx = str(pair.get('idx', idx))
                 left_key = pair['left']
-                selected_right = request.form.get(f'q{qid}_{left_key}')
+                selected_right = request.form.get(f'q{qid}_{pidx}')
+                if selected_right is None:
+                    selected_right = request.form.get(f'q{qid}_{left_key}')
                 user_pairs[left_key] = selected_right
                 if selected_right != pair['right']:
                     all_correct = False
@@ -358,11 +369,13 @@ def check_answer(filename, question_id):
         pairs = question['pairs']
         all_correct = True
         correct_pairs_list = []
-        for pair in pairs:
+        for idx, pair in enumerate(pairs):
+            pidx = str(pair.get('idx', idx))
             left = pair['left']
             correct_right = pair['right']
             correct_pairs_list.append(f"{left} – {correct_right}")
-            if left not in user_answers or user_answers[left] != correct_right:
+            ans = user_answers.get(pidx, user_answers.get(left))
+            if ans != correct_right:
                 all_correct = False
         is_correct = all_correct
         user_answer = user_answers

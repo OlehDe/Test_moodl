@@ -25,10 +25,115 @@
             height: auto;
             vertical-align: middle;
         }
-        .check-result img { max-width: 100%; height: auto; vertical-align: middle; }
-        .matching-container td { vertical-align: middle; }
+
+        /* Акуратна таблиця відповідності (matching) */
+        .matching-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .matching-container table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .matching-container td {
+            vertical-align: middle;
+            padding: 10px 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+        .matching-container tr:last-child td {
+            border-bottom: none;
+        }
+        .matching-container td:first-child {
+            width: 55%;
+        }
+        .matching-container td:first-child img {
+            max-width: 100%;
+            max-height: 150px;
+            width: auto;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            background: #fff;
+            padding: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+        .matching-container .match-select {
+            width: 100%;
+            min-width: 180px;
+            max-width: 100%;
+        }
         .match-radios { display: flex; flex-wrap: wrap; gap: 6px; }
         .match-radios .option-label { margin: 0; }
+
+        /* Блок перевірки відповіді: перенос під кнопку, без виходу за межі картки */
+        .check-btn-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            width: 100%;
+        }
+        .check-result {
+            width: 100%;
+            box-sizing: border-box;
+            word-break: break-word;
+        }
+        .check-result:empty {
+            display: none;
+        }
+        .check-result img {
+            max-width: 240px;
+            max-height: 95px;
+            width: auto;
+            height: auto;
+            vertical-align: middle;
+            border-radius: 6px;
+            background: #fff;
+            padding: 3px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+        .match-feedback-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+            width: 100%;
+        }
+        .match-feedback-item {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 8px;
+        }
+        .match-feedback-arrow {
+            color: #64748b;
+            font-weight: 700;
+        }
+        .match-feedback-right {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        @media (max-width: 640px) {
+            .matching-container td,
+            .matching-container td:first-child {
+                display: block;
+                width: 100%;
+                padding: 6px 0;
+            }
+            .matching-container tr {
+                display: block;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            }
+            .matching-container td {
+                border-bottom: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -263,10 +368,26 @@
                     setCorrect(qid, true);
                 } else {
                     let correct = data.correct_answer;
-                    if (Array.isArray(correct)) {
-                        correct = correct.join(qtype === 'matching' ? '<br>' : ', ');
+                    if (qtype === 'matching') {
+                        const items = Array.isArray(correct)
+                            ? correct
+                            : String(correct || '').split('; ').filter(Boolean);
+                        const rowsHtml = items.map(item => {
+                            const sepIdx = item.lastIndexOf(' – ');
+                            if (sepIdx !== -1) {
+                                const leftPart = item.slice(0, sepIdx);
+                                const rightPart = item.slice(sepIdx + 3);
+                                return `<div class="match-feedback-item"><span class="match-feedback-left">${leftPart}</span><span class="match-feedback-arrow">→</span><span class="match-feedback-right">${rightPart}</span></div>`;
+                            }
+                            return `<div class="match-feedback-item">${item}</div>`;
+                        }).join('');
+                        showResult(resultSpan, `<strong>❌ Неправильно.</strong> Правильні відповіді:<div class="match-feedback-list">${rowsHtml}</div>`, 'incorrect');
+                    } else {
+                        if (Array.isArray(correct)) {
+                            correct = correct.join(', ');
+                        }
+                        showResult(resultSpan, `❌ Неправильно.<br>Правильно: ${correct}`, 'incorrect');
                     }
-                    showResult(resultSpan, `❌ Неправильно.<br>Правильно: ${correct}`, 'incorrect');
                     setCorrect(qid, false);
                 }
             } catch (err) {
