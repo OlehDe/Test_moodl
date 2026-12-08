@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Тестування – ExamTests</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
     <style>
         .tabs {
             display: flex;
@@ -33,7 +34,7 @@
         }
         .tab-btn.active {
             background: var(--primary-light);
-            color: var(--primary);
+            color: var(--link);
         }
         .tab-content {
             display: none;
@@ -87,6 +88,7 @@
                 <a href="{{ url_for('index') }}">Мої курси</a>
                 <span class="nav-separator">|</span>
                 <a href="{{ url_for('help') }}">Допомога</a>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
             </div>
         </nav>
 

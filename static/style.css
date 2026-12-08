@@ -32,6 +32,108 @@
     --transition-spring: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     --navbar-height: 60px;
+
+    /* --- додаткові токени для підтримки теми --- */
+    --link: #5B5FEF;
+    --link-hover: #484BD4;
+    --surface-2: #F1F5F9;
+    --surface-3: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --input-bg: #FFFFFF;
+    --fieldset-bg: #FAFBFC;
+    --primary-light-hover: #E0DFFC;
+    --success-text: #059669;
+    --error-text: #DC2626;
+    --warning-text: #D97706;
+    --success-border: #A7F3D0;
+    --success-hover-bg: #A7F3D0;
+    --success-hover-border: #6EE7B7;
+    --error-chip-text: #991B1B;
+    --success-chip-text: #065F46;
+    --hero-grad: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
+    --navbar-bg: #1E293B;
+    --navbar-border: transparent;
+    --code-bg: #F5F5F5;
+    --code-border: #DDDDDD;
+    --feedback-bg: rgba(255, 255, 255, 0.72);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* ============ ТЕМНА ТЕМА ============ */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --primary-light: rgba(91, 95, 239, 0.2);
+    --primary-glow: rgba(91, 95, 239, 0.3);
+    --success-light: rgba(16, 185, 129, 0.12);
+    --success-bg: rgba(16, 185, 129, 0.18);
+    --error-light: rgba(239, 68, 68, 0.12);
+    --error-bg: rgba(239, 68, 68, 0.18);
+    --warning-light: rgba(245, 158, 11, 0.14);
+    --text: #E2E8F0;
+    --text-secondary: #94A3B8;
+    --text-muted: #7C8BA1;
+    --bg: #0F172A;
+    --bg-warm: #162033;
+    --card-bg: #1E293B;
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+    --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.35);
+    --card-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.4), 0 12px 36px rgba(0, 0, 0, 0.4);
+    --border: #334155;
+    --border-light: #2B3850;
+    --border-strong: #475569;
+    --link: #A5B4FC;
+    --link-hover: #C7D2FE;
+    --surface-2: #273449;
+    --surface-3: #334155;
+    --input-bg: #0F172A;
+    --fieldset-bg: #18233A;
+    --primary-light-hover: rgba(91, 95, 239, 0.32);
+    --success-text: #34D399;
+    --error-text: #F87171;
+    --warning-text: #FBBF24;
+    --success-border: rgba(16, 185, 129, 0.45);
+    --success-hover-bg: rgba(16, 185, 129, 0.3);
+    --success-hover-border: #10B981;
+    --error-chip-text: #FCA5A5;
+    --success-chip-text: #6EE7B7;
+    --hero-grad: linear-gradient(135deg, #1F2749 0%, #1E293B 100%);
+    --navbar-bg: #0B1220;
+    --navbar-border: #334155;
+    --code-bg: #0B1220;
+    --code-border: #334155;
+    --feedback-bg: rgba(15, 23, 42, 0.6);
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* ============ КНОПКА ПЕРЕМИКАННЯ ТЕМИ ============ */
+.theme-toggle {
+    background: transparent;
+    color: #CBD5E1;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-left: 6px;
+}
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    box-shadow: none;
+    transform: none;
+}
+.theme-toggle:active {
+    transform: none;
+    box-shadow: none;
+}
+.theme-toggle:focus-visible {
+    outline: 2px solid #A5B4FC;
+    outline-offset: 2px;
+}
+@media (max-width: 520px) {
+    .theme-toggle .theme-toggle-label { display: none; }
+    .theme-toggle { padding: 7px 11px; }
 }
 
 /* ============ RESET & BASE ============ */
@@ -73,7 +175,8 @@ body {
 
 /* ============ НАВІГАЦІЯ ============ */
 .navbar {
-    background: #1E293B;
+    background: var(--navbar-bg);
+    border: 1px solid var(--navbar-border);
     color: white;
     padding: 0 28px;
     height: var(--navbar-height);
@@ -164,12 +267,12 @@ h3 {
     margin-bottom: 8px;
 }
 a {
-    color: var(--primary);
+    color: var(--link);
     text-decoration: none;
     transition: color var(--transition);
 }
 a:hover {
-    color: var(--primary-hover);
+    color: var(--link-hover);
 }
 
 /* ============ КНОПКИ ============ */
@@ -206,16 +309,16 @@ a:hover {
     box-shadow: 0 1px 4px var(--primary-glow);
 }
 .btn-secondary {
-    background-color: #F1F5F9;
+    background-color: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--border);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 }
 .btn-secondary:hover {
-    background-color: #E2E8F0;
+    background-color: var(--surface-3);
     color: var(--text);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    border-color: #CBD5E1;
+    border-color: var(--border-strong);
 }
 
 /* ============ СПИСОК ТЕСТІВ (index) ============ */
@@ -271,7 +374,7 @@ a:hover {
 .test-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--card-shadow-lg);
-    border-color: #CBD5E1;
+    border-color: var(--border-strong);
     text-decoration: none;
     color: var(--text);
 }
@@ -292,7 +395,7 @@ a:hover {
     transition: all var(--transition);
 }
 .test-card:hover .test-icon {
-    background: #E0DFFC;
+    background: var(--primary-light-hover);
     transform: scale(1.05);
 }
 .test-card .test-info {
@@ -310,7 +413,7 @@ a:hover {
     color: var(--text-muted);
 }
 .test-card .test-arrow {
-    color: var(--primary);
+    color: var(--link);
     font-size: 1.2rem;
     flex-shrink: 0;
     transition: transform var(--transition-spring);
@@ -367,7 +470,7 @@ a:hover {
 .question-counter-badge {
     font-size: 0.85rem;
     color: var(--text-secondary);
-    background: #F1F5F9;
+    background: var(--surface-2);
     padding: 5px 14px;
     border-radius: var(--radius-pill);
     font-weight: 500;
@@ -377,7 +480,7 @@ a:hover {
 /* Прогрес-бар */
 .progress-container {
     margin: 8px 0 24px;
-    background: #F8FAFC;
+    background: var(--bg-warm);
     border-radius: var(--radius);
     padding: 14px 18px;
     border: 1px solid var(--border-light);
@@ -392,11 +495,11 @@ a:hover {
 }
 .progress-label span:last-child {
     font-weight: 700;
-    color: var(--primary);
+    color: var(--link);
     font-size: 1rem;
 }
 .progress-bar-bg {
-    background-color: #E2E8F0;
+    background-color: var(--surface-3);
     height: 12px;
     border-radius: 12px;
     overflow: hidden;
@@ -419,12 +522,12 @@ fieldset {
     border-radius: var(--radius-lg);
     padding: 22px 26px;
     margin-bottom: 20px;
-    background: #FAFBFC;
+    background: var(--fieldset-bg);
     transition: all var(--transition);
     position: relative;
 }
 fieldset:hover {
-    border-color: #CBD5E1;
+    border-color: var(--border-strong);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 legend {
@@ -455,15 +558,15 @@ label.option-label {
     padding: 12px 16px;
     margin: 6px 0;
     border-radius: var(--radius);
-    background-color: white;
+    background-color: var(--input-bg);
     border: 2px solid var(--border);
     cursor: pointer;
     transition: all var(--transition);
     font-weight: 400;
 }
 label.option-label:hover {
-    border-color: #CBD5E1;
-    background-color: #F8FAFC;
+    border-color: var(--border-strong);
+    background-color: var(--bg-warm);
 }
 input[type="radio"],
 input[type="checkbox"] {
@@ -483,7 +586,7 @@ input[type="checkbox"] {
     font-size: 1rem;
     font-family: var(--font);
     transition: all var(--transition);
-    background: white;
+    background: var(--input-bg);
     color: var(--text);
 }
 .text-input:focus {
@@ -514,7 +617,7 @@ input[type="checkbox"] {
     border: 2px solid var(--border);
     font-size: 0.95rem;
     font-family: var(--font);
-    background: white;
+    background: var(--input-bg);
     cursor: pointer;
     transition: all var(--transition);
     min-width: 180px;
@@ -522,7 +625,7 @@ input[type="checkbox"] {
     color: var(--text);
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+    background-image: var(--select-arrow);
     background-repeat: no-repeat;
     background-position: right 12px center;
     padding-right: 36px;
@@ -533,8 +636,8 @@ input[type="checkbox"] {
     box-shadow: 0 0 0 3px var(--primary-glow);
 }
 .match-select:disabled {
-    background: #F1F5F9;
-    color: #94A3B8;
+    background: var(--surface-2);
+    color: var(--text-muted);
     cursor: not-allowed;
     border-style: dashed;
 }
@@ -548,7 +651,7 @@ input[type="checkbox"] {
     flex-wrap: wrap;
 }
 .check-btn {
-    background-color: #F1F5F9;
+    background-color: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -564,8 +667,8 @@ input[type="checkbox"] {
     gap: 6px;
 }
 .check-btn:hover {
-    background-color: #E2E8F0;
-    border-color: #CBD5E1;
+    background-color: var(--surface-3);
+    border-color: var(--border-strong);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     transform: none;
 }
@@ -580,15 +683,15 @@ input[type="checkbox"] {
     animation: fadeIn 0.3s ease;
 }
 .check-result.correct {
-    color: #059669;
+    color: var(--success-text);
     background: var(--success-bg);
 }
 .check-result.incorrect {
-    color: #DC2626;
+    color: var(--error-text);
     background: var(--error-bg);
 }
 .check-result.warning {
-    color: #D97706;
+    color: var(--warning-text);
     background: var(--warning-light);
 }
 
@@ -631,7 +734,7 @@ input[type="checkbox"] {
 }
 .sidebar-header button:hover {
     color: var(--text);
-    background: #F1F5F9;
+    background: var(--surface-2);
     box-shadow: none;
     transform: none;
 }
@@ -655,7 +758,7 @@ input[type="checkbox"] {
     text-decoration: none;
     color: var(--text-secondary);
     border: 1.5px solid transparent;
-    background-color: #F8FAFC;
+    background-color: var(--bg-warm);
     text-align: center;
     font-size: 0.8rem;
     font-weight: 600;
@@ -665,8 +768,8 @@ input[type="checkbox"] {
 }
 .sidebar-list li.answered a {
     background-color: var(--success-bg);
-    border-color: #A7F3D0;
-    color: #059669;
+    border-color: var(--success-border);
+    color: var(--success-text);
     position: relative;
 }
 .sidebar-list li.answered a::after {
@@ -680,13 +783,13 @@ input[type="checkbox"] {
     border-radius: 50%;
 }
 .sidebar-list li a:hover {
-    background-color: #E2E8F0;
-    border-color: #CBD5E1;
+    background-color: var(--surface-3);
+    border-color: var(--border-strong);
     transform: translateY(-1px);
 }
 .sidebar-list li.answered a:hover {
-    background-color: #A7F3D0;
-    border-color: #6EE7B7;
+    background-color: var(--success-hover-bg);
+    border-color: var(--success-hover-border);
 }
 
 /* Мобільна кнопка */
@@ -719,7 +822,7 @@ input[type="checkbox"] {
 .result-hero {
     text-align: center;
     padding: 32px 24px;
-    background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
+    background: var(--hero-grad);
     border-radius: var(--radius-xl);
     margin-bottom: 24px;
     border: 1px solid var(--border-light);
@@ -739,19 +842,19 @@ input[type="checkbox"] {
     transition: all var(--transition);
 }
 .result-score-circle.excellent {
-    background: #ECFDF5;
-    color: #059669;
-    border-color: #10B981;
+    background: var(--success-light);
+    color: var(--success-text);
+    border-color: var(--success);
 }
 .result-score-circle.good {
-    background: #FFFBEB;
-    color: #D97706;
-    border-color: #F59E0B;
+    background: var(--warning-light);
+    color: var(--warning-text);
+    border-color: var(--warning);
 }
 .result-score-circle.needs-work {
-    background: #FEF2F2;
-    color: #DC2626;
-    border-color: #EF4444;
+    background: var(--error-light);
+    color: var(--error-text);
+    border-color: var(--error);
 }
 .result-message {
     font-size: 1.2rem;
@@ -771,7 +874,7 @@ input[type="checkbox"] {
     border-bottom: none;
 }
 .question-review:hover {
-    background: #FAFBFC;
+    background: var(--fieldset-bg);
     margin: 0 -12px;
     padding-left: 12px;
     padding-right: 12px;
@@ -795,22 +898,22 @@ input[type="checkbox"] {
 }
 .review-badge.correct {
     background: var(--success-bg);
-    color: #059669;
+    color: var(--success-text);
 }
 .review-badge.incorrect {
     background: var(--error-bg);
-    color: #DC2626;
+    color: var(--error-text);
 }
 .review-badge.unanswered {
-    background: #F1F5F9;
-    color: #64748B;
+    background: var(--surface-2);
+    color: var(--text-secondary);
 }
 .correct-answer-text {
-    color: #059669;
+    color: var(--success-text);
     font-weight: 600;
 }
 .incorrect-answer-text {
-    color: #DC2626;
+    color: var(--error-text);
     font-weight: 600;
     text-decoration: line-through;
     text-decoration-color: #FCA5A5;
@@ -820,8 +923,8 @@ input[type="checkbox"] {
     display: inline-block;
     padding: 3px 10px;
     border-radius: var(--radius-pill);
-    background: #FEE2E2;
-    color: #991B1B;
+    background: var(--error-bg);
+    color: var(--error-chip-text);
     font-weight: 500;
     font-size: 0.9rem;
 }
@@ -829,8 +932,8 @@ input[type="checkbox"] {
     display: inline-block;
     padding: 3px 10px;
     border-radius: var(--radius-pill);
-    background: #D1FAE5;
-    color: #065F46;
+    background: var(--success-bg);
+    color: var(--success-chip-text);
     font-weight: 500;
     font-size: 0.9rem;
 }
@@ -841,7 +944,7 @@ input[type="checkbox"] {
     font-size: 0.9rem;
 }
 .matching-review-table th {
-    background: #F8FAFC;
+    background: var(--bg-warm);
     padding: 10px 12px;
     text-align: left;
     font-weight: 600;
@@ -856,11 +959,11 @@ input[type="checkbox"] {
     border-bottom: 1px solid var(--border-light);
 }
 .matching-review-table .match-correct {
-    color: #059669;
+    color: var(--success-text);
     font-weight: 600;
 }
 .matching-review-table .match-incorrect {
-    color: #DC2626;
+    color: var(--error-text);
     font-weight: 600;
 }
 
