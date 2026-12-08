@@ -1,0 +1,942 @@
+{
+  "title": "Інженерія програмного забезпечення – Рівень 1 (База даних)",
+  "category": "ІНЖЕНЕРІЯ ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ",
+  "questions": [
+    {
+      "id": 100,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає дані поля Name таблиці Tab без повторів?",
+      "options": [
+        "SELECT * FROM Tab WITHOUT DUPLICATES;",
+        "SELECT UNIQUE Name FROM Tab;",
+        "SELECT DISTINCT Name FROM Tab;",
+        "SELECT Name FROM Tab UNIQUE;"
+      ],
+      "correct": "SELECT DISTINCT Name FROM Tab;"
+    },
+    {
+      "id": 101,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає записи поля Info без повторів, які закінчуються словами \"понад 4%\"",
+      "options": [
+        "SELECT DISTINCT Info FROM Tab WHERE Info LIKE 'понад 4%';",
+        "SELECT DISTINCT Info FROM Tab WHERE Info LIKE '%понад 4!%' ESCAPE '!';",
+        "SELECT * FROM Tab WHERE Info ENDS WITH 'понад 4%';",
+        "SELECT Info FROM Tab WHERE Info = 'понад 4%';"
+      ],
+      "correct": "SELECT DISTINCT Info FROM Tab WHERE Info LIKE '%понад 4!%' ESCAPE '!';"
+    },
+    {
+      "id": 102,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає унікальні записи поля Name, які починаються з букви \"С\"",
+      "options": [
+        "SELECT Name FROM Tab WHERE Name = 'С';",
+        "SELECT * FROM Tab WHERE Name START 'С';",
+        "SELECT DISTINCT Name FROM Tab WHERE Name LIKE '%С';",
+        "SELECT DISTINCT Name FROM Tab WHERE Name LIKE 'С%';"
+      ],
+      "correct": "SELECT DISTINCT Name FROM Tab WHERE Name LIKE 'С%';"
+    },
+    {
+      "id": 103,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі дані з поля Name таблиці Tab?",
+      "options": [
+        "SELECT * FROM Tab;",
+        "SELECT Name FROM Tab;",
+        "SHOW Name IN Tab;",
+        "GET Name FROM Tab;"
+      ],
+      "correct": "SELECT Name FROM Tab;"
+    },
+    {
+      "id": 104,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі дані з таблиці Tab впорядковані за зростанням?",
+      "options": [
+        "SELECT * FROM Tab ORDER BY Name DESC;",
+        "SELECT * FROM Tab SORT ASC;",
+        "SELECT * FROM Tab ASCENDING;",
+        "SELECT * FROM Tab ORDER BY Name ASC;"
+      ],
+      "correct": "SELECT * FROM Tab ORDER BY Name ASC;"
+    },
+    {
+      "id": 105,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі дані з таблиці Tab впорядковані за спаданням?",
+      "options": [
+        "SELECT * FROM Tab DESCENDING;",
+        "SELECT * FROM Tab REVERSE;",
+        "SELECT * FROM Tab ORDER BY Name ASC;",
+        "SELECT * FROM Tab ORDER BY Name DESC;"
+      ],
+      "correct": "SELECT * FROM Tab ORDER BY Name DESC;"
+    },
+    {
+      "id": 106,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі дані з таблиці Tab?",
+      "options": [
+        "SELECT ALL FROM Tab;",
+        "EXTRACT * FROM Tab;",
+        "SELECT * FROM Tab;",
+        "GET * FROM Tab;"
+      ],
+      "correct": "SELECT * FROM Tab;"
+    },
+    {
+      "id": 107,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі записи із незаповненими полями Name",
+      "options": [
+        "SELECT * FROM Tab WHERE NOT FILLED(Name);",
+        "SELECT * FROM Tab WHERE Name = NULL;",
+        "SELECT * FROM Tab WHERE Name IS EMPTY;",
+        "SELECT * FROM Tab WHERE Name IS NULL;"
+      ],
+      "correct": "SELECT * FROM Tab WHERE Name IS NULL;"
+    },
+    {
+      "id": 108,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі записи в яких поле Level приймає значення від 0.0 до 9.0 включно",
+      "options": [
+        "SELECT * FROM Tab WHERE Level > 0.0 AND Level < 9.0;",
+        "SELECT * FROM Tab WHERE Level BETWEEN 0.0 AND 9.0;",
+        "SELECT * FROM Tab WHERE Level IN (0.0, 9.0);",
+        "SELECT * FROM Tab WHERE Level RANGE 0.0 TO 9.0;"
+      ],
+      "correct": "SELECT * FROM Tab WHERE Level BETWEEN 0.0 AND 9.0;"
+    },
+    {
+      "id": 109,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі записи в яких поле Level приймає значення 0.2; 0.4 та 0.8",
+      "options": [
+        "SELECT * FROM Tab WHERE Level INCLUDE (0.2, 0.4, 0.8);",
+        "SELECT * FROM Tab WHERE Level BETWEEN 0.2 AND 0.8;",
+        "SELECT * FROM Tab WHERE Level = 0.2 OR 0.4 OR 0.8;",
+        "SELECT * FROM Tab WHERE Level IN (0.2, 0.4, 0.8);"
+      ],
+      "correct": "SELECT * FROM Tab WHERE Level IN (0.2, 0.4, 0.8);"
+    },
+    {
+      "id": 110,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі записи в яких поле Name приймає значення \"Іра\" або \"Юля\"",
+      "options": [
+        "SELECT * FROM Tab WHERE Name IN ('Іра', 'Юля');",
+        "SELECT * FROM Tab WHERE Name LIKE 'Іра, Юля';",
+        "SELECT * FROM Tab WHERE Name = ('Іра', 'Юля');",
+        "SELECT * FROM Tab WHERE Name = 'Іра' AND Name = 'Юля';"
+      ],
+      "correct": "SELECT * FROM Tab WHERE Name IN ('Іра', 'Юля');"
+    },
+    {
+      "id": 111,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі записи в яких у полі Info де зустрічається слово \"Відмінник\"",
+      "options": [
+        "SELECT * FROM Tab WHERE Info CONTAINS 'Відмінник';",
+        "SELECT * FROM Tab WHERE Info LIKE '%Відмінник%';",
+        "SELECT * FROM Tab WHERE Info = 'Відмінник';",
+        "SELECT * FROM Tab WHERE Info LIKE 'Відмінник';"
+      ],
+      "correct": "SELECT * FROM Tab WHERE Info LIKE '%Відмінник%';"
+    },
+    {
+      "id": 112,
+      "type": "single_choice",
+      "text": "Вкажіть не коректний запит, що вибирає усі записи в яких цілочисельне поле Numb приймає значення 0, 1, 2 та 3",
+      "options": [
+        "SELECT * FROM Tab WHERE Numb IN (0, 1, 2, 3);",
+        "SELECT * FROM Tab WHERE Numb = 0 OR Numb = 1 OR Numb = 2 OR Numb = 3;",
+        "Запит із логічною або синтаксичною помилкою в умові (наприклад, WHERE Numb = 0 AND Numb = 1... або WHERE Numb BETWEEN 1 AND 3 — без 0, або WHERE Numb IN '0,1,2,3')",
+        "SELECT * FROM Tab WHERE Numb BETWEEN 0 AND 3;"
+      ],
+      "correct": "Запит із логічною або синтаксичною помилкою в умові (наприклад, WHERE Numb = 0 AND Numb = 1... або WHERE Numb BETWEEN 1 AND 3 — без 0, або WHERE Numb IN '0,1,2,3')"
+    },
+    {
+      "id": 113,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що вибирає усі записи поля Name, крім тих, які мають передостанню букву \"а\"",
+      "options": [
+        "SELECT Name FROM Tab WHERE Name LIKE '%а%';",
+        "SELECT Name FROM Tab WHERE Name NOT LIKE '%а_';",
+        "SELECT Name FROM Tab WHERE Name EXCLUDE '%а_';",
+        "SELECT Name FROM Tab WHERE Name NOT LIKE 'а%';"
+      ],
+      "correct": "SELECT Name FROM Tab WHERE Name NOT LIKE '%а_';"
+    },
+    {
+      "id": 114,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що визначає кількість заповнених полів Price для кожного значення поля Name без повторень",
+      "options": [
+        "SELECT COUNT(*) FROM Tab GROUP BY Name;",
+        "SELECT COUNT(Price) FROM Tab;",
+        "SELECT Name, SUM(Price) FROM Tab GROUP BY Name;",
+        "SELECT Name, COUNT(Price) FROM Tab GROUP BY Name;"
+      ],
+      "correct": "SELECT Name, COUNT(Price) FROM Tab GROUP BY Name;"
+    },
+    {
+      "id": 115,
+      "type": "single_choice",
+      "text": "Вкажіть некоректний запит, що повертає найменші значення поля Cost, якщо воно не менше половини значення поля Price, для кожного унікального значення поля Name",
+      "options": [
+        "SELECT Name, MIN(Cost) FROM Tab WHERE Cost >= Price / 2 GROUP BY Name;",
+        "Запит, де умову на окремі рядки Cost >= Price / 2 помилково винесено у HAVING без агрегації, або використано < замість >=, або відсутній GROUP BY Name",
+        "SELECT Name, MIN(Cost) FROM Tab GROUP BY Name HAVING MIN(Cost) >= 10;",
+        "SELECT Name, MIN(Cost) FROM Tab WHERE Price IS NOT NULL GROUP BY Name;"
+      ],
+      "correct": "Запит, де умову на окремі рядки Cost >= Price / 2 помилково винесено у HAVING без агрегації, або використано < замість >=, або відсутній GROUP BY Name"
+    },
+    {
+      "id": 116,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що визначає середні значення за полем Price для кожного унікального значення поля Name",
+      "options": [
+        "SELECT AVG(Price) FROM Tab;",
+        "SELECT Name, SUM(Price) FROM Tab GROUP BY Name;",
+        "SELECT Name, AVG(Price) FROM Tab GROUP BY Name;",
+        "SELECT AVERAGE(Price) FROM Tab GROUP BY Name;"
+      ],
+      "correct": "SELECT Name, AVG(Price) FROM Tab GROUP BY Name;"
+    },
+    {
+      "id": 117,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що визначає суми значень за полем Cost для кожного значення поля Name, яке містить букву \"м\", без повторень",
+      "options": [
+        "SELECT Name, SUM(Cost) FROM Tab WHERE Name LIKE '%м%' GROUP BY Name;",
+        "SELECT Name, AVG(Cost) FROM Tab WHERE Name LIKE '%м%' GROUP BY Name;",
+        "SELECT SUM(Cost) FROM Tab GROUP BY Name;",
+        "SELECT Name, SUM(Cost) FROM Tab HAVING Name LIKE '%м%';"
+      ],
+      "correct": "SELECT Name, SUM(Cost) FROM Tab WHERE Name LIKE '%м%' GROUP BY Name;"
+    },
+    {
+      "id": 118,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що заносить дані в поле Name таблиці Tab",
+      "options": [
+        "ADD INTO Tab (Name) VALUES ('Значення');",
+        "UPDATE Tab SET Name = 'Значення';",
+        "CREATE INTO Tab (Name) VALUES ('Значення');",
+        "INSERT INTO Tab (Name) VALUES ('Значення');"
+      ],
+      "correct": "INSERT INTO Tab (Name) VALUES ('Значення');"
+    },
+    {
+      "id": 119,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що додає дані в таблицю Тab",
+      "options": [
+        "ADD DATA INTO Tab VALUES (...);",
+        "INSERT INTO Tab VALUES (...);",
+        "PUT INTO Tab VALUES (...);",
+        "APPEND INTO Tab VALUES (...);"
+      ],
+      "correct": "INSERT INTO Tab VALUES (...);"
+    },
+    {
+      "id": 120,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що показує кількість наявних записів у таблиці",
+      "options": [
+        "SELECT NUMBER FROM Tab;",
+        "SELECT SUM(*) FROM Tab;",
+        "SELECT ROWS FROM Tab;",
+        "SELECT COUNT(*) FROM Tab;"
+      ],
+      "correct": "SELECT COUNT(*) FROM Tab;"
+    },
+    {
+      "id": 121,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що показує кількість незаповнених записів поля Name",
+      "options": [
+        "SELECT COUNT(*) FROM Tab WHERE Name IS NULL;",
+        "SELECT SUM(Name IS NULL) FROM Tab;",
+        "SELECT COUNT(Name) FROM Tab;",
+        "SELECT COUNT(*) FROM Tab WHERE Name = NULL;"
+      ],
+      "correct": "SELECT COUNT(*) FROM Tab WHERE Name IS NULL;"
+    },
+    {
+      "id": 122,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що повертає найбільше та найменше значення усіх записів поля Price",
+      "options": [
+        "SELECT MAX(Price), MIN(Price) FROM Tab;",
+        "SELECT LARGEST(Price), SMALLEST(Price) FROM Tab;",
+        "SELECT TOP(Price), BOTTOM(Price) FROM Tab;",
+        "SELECT HIGHEST(Price), LOWEST(Price) FROM Tab;"
+      ],
+      "correct": "SELECT MAX(Price), MIN(Price) FROM Tab;"
+    },
+    {
+      "id": 123,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, що показує середнє значення записів поля Price, які є більшими від значень поля Cost",
+      "options": [
+        "SELECT MEAN(Price) FROM Tab WHERE Price > Cost;",
+        "SELECT SUM(Price) FROM Tab WHERE Price > Cost;",
+        "SELECT AVG(Price) FROM Tab HAVING Price > Cost;",
+        "SELECT AVG(Price) FROM Tab WHERE Price > Cost;"
+      ],
+      "correct": "SELECT AVG(Price) FROM Tab WHERE Price > Cost;"
+    },
+    {
+      "id": 124,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, який у таблиці Tab видаляє записи у яких поле Info містить слово \"sale\"",
+      "options": [
+        "DELETE FROM Tab WHERE Info LIKE '%sale%';",
+        "DROP FROM Tab WHERE Info LIKE '%sale%';",
+        "CLEAR FROM Tab WHERE Info LIKE '%sale%';",
+        "REMOVE FROM Tab WHERE Info LIKE '%sale%';"
+      ],
+      "correct": "DELETE FROM Tab WHERE Info LIKE '%sale%';"
+    },
+    {
+      "id": 125,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, який у таблиці Tab видаляє усі записи у яких значення поля Pricе менше за 256",
+      "options": [
+        "UPDATE Tab SET Price = NULL WHERE Price < 256;",
+        "DROP TABLE Tab WHERE Price < 256;",
+        "REMOVE FROM Tab WHERE Price < 256;",
+        "DELETE FROM Tab WHERE Price < 256;"
+      ],
+      "correct": "DELETE FROM Tab WHERE Price < 256;"
+    },
+    {
+      "id": 126,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, який у таблиці Tab збільшує вдвічі значення усіх записів поля Price, якщо вони менші за 128",
+      "options": [
+        "MODIFY Tab SET Price = Price * 2 WHERE Price < 128;",
+        "UPDATE Tab SET Price * 2 WHERE Price < 128;",
+        "ALTER TABLE Tab SET Price = Price * 2 WHERE Price < 128;",
+        "UPDATE Tab SET Price = Price * 2 WHERE Price < 128;"
+      ],
+      "correct": "UPDATE Tab SET Price = Price * 2 WHERE Price < 128;"
+    },
+    {
+      "id": 127,
+      "type": "single_choice",
+      "text": "Вкажіть коректний запит, який у таблиці Tab зменшує значення усіх записів поля Cost на 20%",
+      "options": [
+        "UPDATE Tab SET Cost = Cost - 0.2;",
+        "UPDATE Tab SET Cost = Cost * 0.8;",
+        "MODIFY Tab SET Cost = Cost * 0.8;",
+        "UPDATE Tab SET Cost = Cost * 20 / 100;"
+      ],
+      "correct": "UPDATE Tab SET Cost = Cost * 0.8;"
+    },
+    {
+      "id": 128,
+      "type": "single_choice",
+      "text": "Вкажіть тип підзапиту, який виконується на основі даних отриманих із зовнішнього SQL-запиту повертаючи результат до зовнішнього запиту",
+      "options": [
+        "Глобальний підзапит",
+        "Статичний підзапит",
+        "Некорельований підзапит",
+        "Корельований підзапит (Correlated subquery)"
+      ],
+      "correct": "Корельований підзапит (Correlated subquery)"
+    },
+    {
+      "id": 129,
+      "type": "single_choice",
+      "text": "Вкажіть тип підзапиту, який виконується незалежно перед зовнішнім SQL-запитом один раз і передає результати до зовнішнього запиту",
+      "options": [
+        "Динамічний тригер",
+        "Залежний підзапит",
+        "Некорельований підзапит (Uncorrelated / Nested subquery)",
+        "Корельований підзапит"
+      ],
+      "correct": "Некорельований підзапит (Uncorrelated / Nested subquery)"
+    },
+    {
+      "id": 130,
+      "type": "single_choice",
+      "text": "Вкажіть, які значення поверне запит SELECT s1 FROM t1 WHERE s1 > ANY (SELECT s1 FROM t2);",
+      "options": [
+        "Жодного значення не поверне",
+        "Значення, більші за абсолютно всі елементи з t2",
+        "Усі значення s1 з таблиці t1, які більші хоча б за одне (тобто більші за мінімальне) значення s1 з таблиці t2",
+        "Лише точні збіги значень"
+      ],
+      "correct": "Усі значення s1 з таблиці t1, які більші хоча б за одне (тобто більші за мінімальне) значення s1 з таблиці t2"
+    },
+    {
+      "id": 131,
+      "type": "single_choice",
+      "text": "Вкажіть, які значення поверне запит SELECT s1 FROM t1 WHERE s1 > ANY (SELECT s1 FROM t2), якщо поле s1 таблиці t1 містить значення [1,2,3,4,5,6,7,8,9,10,11,12], а поле s1 таблиці t2 містить значення [3,5,7]",
+      "options": [
+        "Усі значення від 1 до 12",
+        "Лише числа 3, 5, 7",
+        "8, 9, 10, 11, 12",
+        "4, 5, 6, 7, 8, 9, 10, 11, 12 (усі значення, більші за 3)"
+      ],
+      "correct": "4, 5, 6, 7, 8, 9, 10, 11, 12 (усі значення, більші за 3)"
+    },
+    {
+      "id": 132,
+      "type": "single_choice",
+      "text": "Вкажіть, які значення поверне запит SELECT s1 FROM t1 WHERE s1 > ALL (SELECT s1 FROM t2), якщо поле s1 таблиці t1 містить значення [1,2,3,4,5,6,7,8,9,10,11,12], а поле s1 таблиці t2 містить значення [3,5,7]",
+      "options": [
+        "4, 5, 6, 7, 8, 9, 10, 11, 12",
+        "8, 9, 10, 11, 12 (усі значення, більші за 7)",
+        "Лише значення 12",
+        "Жодного значення"
+      ],
+      "correct": "8, 9, 10, 11, 12 (усі значення, більші за 7)"
+    },
+    {
+      "id": 133,
+      "type": "single_choice",
+      "text": "Вкажіть, які значення поля Code будуть задовольняти умову SQL-запиту WHERE Code>ALL(select_statement), якщо select_statement повертає (4,8,0,2)",
+      "options": [
+        "Значення, більші за 8 (Code > 8)",
+        "Значення між 0 і 8",
+        "Значення, більші за 0 (Code > 0)",
+        "Будь-яке значення"
+      ],
+      "correct": "Значення, більші за 8 (Code > 8)"
+    },
+    {
+      "id": 134,
+      "type": "single_choice",
+      "text": "Вкажіть, які значення поля Code будуть задовольняти умову SQL-запиту WHERE Code<ALL(select_statement), якщо select_statement повертає (8,2,4,0)",
+      "options": [
+        "Від'ємні та додатні числа до 4",
+        "Значення, менші за 0 (Code < 0)",
+        "Значення між 0 і 8",
+        "Значення, менші за 8 (Code < 8)"
+      ],
+      "correct": "Значення, менші за 0 (Code < 0)"
+    },
+    {
+      "id": 135,
+      "type": "single_choice",
+      "text": "Вкажіть, які значення поля Code будуть задовольняти умову SQL-запиту WHERE Code>ANY(select_statement), якщо select_statement повертає (4,8,0,2)",
+      "options": [
+        "Лише рівні 4",
+        "Значення, більші за 0 (Code > 0)",
+        "Значення, більші за 8 (Code > 8)",
+        "Значення, менші за 0"
+      ],
+      "correct": "Значення, більші за 0 (Code > 0)"
+    },
+    {
+      "id": 136,
+      "type": "single_choice",
+      "text": "Вкажіть, які значення поля Code будуть задовольняти умову SQL-запиту WHERE Code<ANY(select_statement), якщо select_statement повертає (8,2,4,0)",
+      "options": [
+        "Значення, менші за 8 (Code < 8)",
+        "Лише рівні 2",
+        "Значення, менші за 0 (Code < 0)",
+        "Значення, більші за 8"
+      ],
+      "correct": "Значення, менші за 8 (Code < 8)"
+    },
+    {
+      "id": 137,
+      "type": "single_choice",
+      "text": "Вкажіть, яка з умовних конструкцій SQL-запиту здійснює перевірку на наявність \"існування\" результатів виконання підзапиту",
+      "options": [
+        "LIKE",
+        "BETWEEN",
+        "EXISTS",
+        "IN"
+      ],
+      "correct": "EXISTS"
+    },
+    {
+      "id": 138,
+      "type": "single_choice",
+      "text": "До якої з компонент мови SQL слід віднести CREATE?",
+      "options": [
+        "DCL (Data Control Language)",
+        "DML (Data Manipulation Language)",
+        "TCL (Transaction Control Language)",
+        "DDL (Data Definition Language)"
+      ],
+      "correct": "DDL (Data Definition Language)"
+    },
+    {
+      "id": 139,
+      "type": "single_choice",
+      "text": "До якої з компонент мови SQL слід віднести DELETE?",
+      "options": [
+        "DCL (Data Control Language)",
+        "DML (Data Manipulation Language)",
+        "TCL (Transaction Control Language)",
+        "DDL (Data Definition Language)"
+      ],
+      "correct": "DML (Data Manipulation Language)"
+    },
+    {
+      "id": 140,
+      "type": "single_choice",
+      "text": "До якої з компонент мови SQL слід віднести INSERT?",
+      "options": [
+        "DDL (Data Definition Language)",
+        "DML (Data Manipulation Language)",
+        "TCL (Transaction Control Language)",
+        "DCL (Data Control Language)"
+      ],
+      "correct": "DML (Data Manipulation Language)"
+    },
+    {
+      "id": 141,
+      "type": "single_choice",
+      "text": "До якої з компонент мови SQL слід віднести SELECT?",
+      "options": [
+        "DCL (Data Control Language)",
+        "DDL (Data Definition Language)",
+        "DML (або DQL — Data Query Language)",
+        "TCL (Transaction Control Language)"
+      ],
+      "correct": "DML (або DQL — Data Query Language)"
+    },
+    {
+      "id": 142,
+      "type": "single_choice",
+      "text": "До якої з компонент мови SQL слід віднести UPDATE?",
+      "options": [
+        "DDL (Data Definition Language)",
+        "DCL (Data Control Language)",
+        "TCL (Transaction Control Language)",
+        "DML (Data Manipulation Language)"
+      ],
+      "correct": "DML (Data Manipulation Language)"
+    },
+    {
+      "id": 143,
+      "type": "single_choice",
+      "text": "Символ шаблону % умовної конструкції LIKE призначений для",
+      "options": [
+        "Екранування спецсимволів",
+        "Знак операції залишку від ділення",
+        "Заміни будь-якої послідовності символів (від нуля і більше символів)",
+        "Заміни рівно одного символу"
+      ],
+      "correct": "Заміни будь-якої послідовності символів (від нуля і більше символів)"
+    },
+    {
+      "id": 144,
+      "type": "single_choice",
+      "text": "Символ шаблону _ умовної конструкції LIKE призначений для",
+      "options": [
+        "Заміни рівно одного будь-якого символу",
+        "Об'єднання слів",
+        "Заміни будь-якої кількості символів",
+        "Екранування пробілів"
+      ],
+      "correct": "Заміни рівно одного будь-якого символу"
+    },
+    {
+      "id": 145,
+      "type": "single_choice",
+      "text": "Умовна конструкція BETWEEN виконує перевірку",
+      "options": [
+        "Належності значення вказаному діапазону (включно з межами)",
+        "Відповідності текстовому шаблону",
+        "Наявності пустих значень NULL",
+        "Збігу зі списком значень"
+      ],
+      "correct": "Належності значення вказаному діапазону (включно з межами)"
+    },
+    {
+      "id": 146,
+      "type": "single_choice",
+      "text": "Умовна конструкція IN виконує перевірку",
+      "options": [
+        "Діапазону чисел",
+        "Наявності NULL",
+        "Збігу значення з будь-яким значенням із заданого списку (або підзапиту)",
+        "Наявності пробілів"
+      ],
+      "correct": "Збігу значення з будь-яким значенням із заданого списку (або підзапиту)"
+    },
+    {
+      "id": 147,
+      "type": "single_choice",
+      "text": "Умовна конструкція IS NULL виконує перевірку",
+      "options": [
+        "Рівності поля нулю (0)",
+        "Наявності дублікатів",
+        "Наявності невизначеного (порожнього) значення NULL у полі",
+        "Рядка з пробілами"
+      ],
+      "correct": "Наявності невизначеного (порожнього) значення NULL у полі"
+    },
+    {
+      "id": 148,
+      "type": "single_choice",
+      "text": "Умовна конструкція LIKЕ виконує перевірку",
+      "options": [
+        "Входження в список",
+        "Відповідності рядка заданому текстовому шаблону",
+        "Наявності NULL",
+        "Числових діапазонів"
+      ],
+      "correct": "Відповідності рядка заданому текстовому шаблону"
+    },
+    {
+      "id": 149,
+      "type": "single_choice",
+      "text": "Що представляє собою компонента DCL в SQL?",
+      "options": [
+        "Мова керування транзакціями",
+        "Мова визначення даних",
+        "Мова керування доступом (Data Control Language — оператори GRANT, REVOKE)",
+        "Мова маніпулювання даними"
+      ],
+      "correct": "Мова керування доступом (Data Control Language — оператори GRANT, REVOKE)"
+    },
+    {
+      "id": 150,
+      "type": "single_choice",
+      "text": "Що представляє собою компонента DDL в SQL?",
+      "options": [
+        "Мова керування доступом",
+        "Мова визначення даних (Data Definition Language — оператори CREATE, ALTER, DROP)",
+        "Мова запитів",
+        "Мова маніпулювання даними"
+      ],
+      "correct": "Мова визначення даних (Data Definition Language — оператори CREATE, ALTER, DROP)"
+    },
+    {
+      "id": 151,
+      "type": "single_choice",
+      "text": "Що представляє собою компонента DML в SQL?",
+      "options": [
+        "Мова створення архітектури серверів",
+        "Мова маніпулювання даними (Data Manipulation Language — оператори SELECT, INSERT, UPDATE, DELETE)",
+        "Мова керування правами",
+        "Мова визначення структури"
+      ],
+      "correct": "Мова маніпулювання даними (Data Manipulation Language — оператори SELECT, INSERT, UPDATE, DELETE)"
+    },
+    {
+      "id": 152,
+      "type": "single_choice",
+      "text": "Який тип JOIN не поверне жодного рядка, якщо не буде знайдено жодного збігу у з'єднуваній таблиці?",
+      "options": [
+        "LEFT JOIN",
+        "RIGHT JOIN",
+        "INNER JOIN",
+        "FULL OUTER JOIN"
+      ],
+      "correct": "INNER JOIN"
+    },
+    {
+      "id": 153,
+      "type": "single_choice",
+      "text": "Який тип JOIN повертає всі рядки з обох таблиць, але заповнює відсутні значення нулями або NULL, якщо збіг не знайдено?",
+      "options": [
+        "LEFT JOIN",
+        "INNER JOIN",
+        "FULL OUTER JOIN (або FULL JOIN)",
+        "CROSS JOIN"
+      ],
+      "correct": "FULL OUTER JOIN (або FULL JOIN)"
+    },
+    {
+      "id": 154,
+      "type": "single_choice",
+      "text": "Який JOIN оператор поверне всі рядки з таблиці orders та з таблиці customers, які мають спільне значення у стовпці customer_id, а також тільки ті рядки з таблиці orders, які не мають відповідного значення у стовпці customer_id у таблиці customers?",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN (або LEFT OUTER JOIN при orders LEFT JOIN customers)",
+        "RIGHT JOIN",
+        "CROSS JOIN"
+      ],
+      "correct": "LEFT JOIN (або LEFT OUTER JOIN при orders LEFT JOIN customers)"
+    },
+    {
+      "id": 155,
+      "type": "single_choice",
+      "text": "Який JOIN оператор поверне тільки ті рядки з таблиці employees, які мають спільне значення у стовпці department_id з таблицею departments?",
+      "options": [
+        "RIGHT JOIN",
+        "FULL JOIN",
+        "INNER JOIN",
+        "LEFT JOIN"
+      ],
+      "correct": "INNER JOIN"
+    },
+    {
+      "id": 156,
+      "type": "single_choice",
+      "text": "Які дані поверне даний запит SELECT * FROM orders LEFT JOIN customers ON orders.customer_id = customers.customer_id;",
+      "options": [
+        "Лише записи з таблиці customers",
+        "Жодного запису не поверне",
+        "Лише записи, які мають збіги в обох таблицях",
+        "Усі записи з таблиці orders та відповідні їм записи з customers (якщо збігу в customers немає — поля customers будуть заповнені NULL)"
+      ],
+      "correct": "Усі записи з таблиці orders та відповідні їм записи з customers (якщо збігу в customers немає — поля customers будуть заповнені NULL)"
+    },
+    {
+      "id": 157,
+      "type": "single_choice",
+      "text": "Що робить оператор UNION в SQL?",
+      "options": [
+        "Об'єднує результати двох або більше SELECT-запитів в один результуючий набір, видаляючи дублікати",
+        "Об'єднує результати із збереженням усіх дублікатів",
+        "Об'єднує таблиці за ключем зліва і справа",
+        "Створює нову таблицю в базі даних"
+      ],
+      "correct": "Об'єднує результати двох або більше SELECT-запитів в один результуючий набір, видаляючи дублікати"
+    },
+    {
+      "id": 158,
+      "type": "single_choice",
+      "text": "Яка різниця між операторами UNION та UNION ALL в SQL?",
+      "options": [
+        "UNION ALL видаляє дублікати, а UNION — ні",
+        "UNION видаляє дублікати рядків, а UNION ALL залишає всі рядки (включно з дублікатами)",
+        "UNION працює лише з числами, а UNION ALL — з текстом",
+        "Між ними немає жодної різниці"
+      ],
+      "correct": "UNION видаляє дублікати рядків, а UNION ALL залишає всі рядки (включно з дублікатами)"
+    },
+    {
+      "id": 159,
+      "type": "single_choice",
+      "text": "Який порядок розміщення стовпців в операції UNION має бути?",
+      "options": [
+        "Кількість стовпців, їхній порядок та сумісність типів даних у всіх об'єднуваних запитах повинні збігатися",
+        "Кількість стовпців може бути різною",
+        "Типи даних повинні бути обов'язково числовими",
+        "Порядок стовпців не має жодного значення"
+      ],
+      "correct": "Кількість стовпців, їхній порядок та сумісність типів даних у всіх об'єднуваних запитах повинні збігатися"
+    },
+    {
+      "id": 160,
+      "type": "single_choice",
+      "text": "Що роблять агрегатні функції в SQL?",
+      "options": [
+        "Створюють нові індекси",
+        "Виконують обчислення над набором значень (групою рядків) і повертають одне підсумкове значення",
+        "Змінюють структуру таблиць",
+        "Фільтрують окремі рядки без групування"
+      ],
+      "correct": "Виконують обчислення над набором значень (групою рядків) і повертають одне підсумкове значення"
+    },
+    {
+      "id": 161,
+      "type": "single_choice",
+      "text": "Що поверне даний запит SELECT COUNT(*) FROM table WHERE condition",
+      "options": [
+        "Середнє значення",
+        "Кількість рядків у таблиці table, які задовольняють умову condition",
+        "Суму значень у таблиці",
+        "Максимальне значення"
+      ],
+      "correct": "Кількість рядків у таблиці table, які задовольняють умову condition"
+    },
+    {
+      "id": 162,
+      "type": "single_choice",
+      "text": "Які з узагальнюючих функцій доступні в усіх реалізаціях мови SQL?",
+      "options": [
+        "TOTAL(), AVERAGE(), HIGHEST()",
+        "NOW(), DATE(), YEAR()",
+        "COUNT(), SUM(), AVG(), MIN(), MAX()",
+        "LENGTH(), TRIM(), UPPER()"
+      ],
+      "correct": "COUNT(), SUM(), AVG(), MIN(), MAX()"
+    },
+    {
+      "id": 163,
+      "type": "single_choice",
+      "text": "Які умови повинні виконуватись для відношень другої нормальної форми?",
+      "options": [
+        "Відсутні багатозначні залежності",
+        "Відношення перебуває в 1НФ, і кожен неключовий атрибут функціонально повно залежить від усього первинного ключа (відсутні часткові залежності)",
+        "Відсутні транзитивні залежності",
+        "Усі атрибути є атомарними"
+      ],
+      "correct": "Відношення перебуває в 1НФ, і кожен неключовий атрибут функціонально повно залежить від усього первинного ключа (відсутні часткові залежності)"
+    },
+    {
+      "id": 164,
+      "type": "single_choice",
+      "text": "Які умови повинні виконуватись для відношень п'ятої нормальної форми?",
+      "options": [
+        "Відсутні часткові залежності",
+        "Відношення перебуває в 4НФ, і кожна нетривіальна залежність з'єднання визначається потенційними ключами відношення",
+        "Відношення в 1НФ без дублікатів",
+        "Відсутні транзитивні залежності"
+      ],
+      "correct": "Відношення перебуває в 4НФ, і кожна нетривіальна залежність з'єднання визначається потенційними ключами відношення"
+    },
+    {
+      "id": 165,
+      "type": "single_choice",
+      "text": "Які умови повинні виконуватись для відношень четвертої нормальної форми?",
+      "options": [
+        "Відсутні транзитивні залежності",
+        "Всі поля є атомарними",
+        "Відношення в 1НФ",
+        "Відношення перебуває в НФБК (BCNF) і не містить нетривіальних багатозначних залежностей"
+      ],
+      "correct": "Відношення перебуває в НФБК (BCNF) і не містить нетривіальних багатозначних залежностей"
+    },
+    {
+      "id": 166,
+      "type": "single_choice",
+      "text": "Які умови повинні виконуватись для відношень першої нормальної форми?",
+      "options": [
+        "Усі атрибути є атомарними (неподільними), відсутні повторювані групи та дублікати рядків",
+        "Відсутні багатозначні залежності",
+        "Відсутні транзитивні залежності",
+        "Відсутні часткові залежності"
+      ],
+      "correct": "Усі атрибути є атомарними (неподільними), відсутні повторювані групи та дублікати рядків"
+    },
+    {
+      "id": 167,
+      "type": "single_choice",
+      "text": "Які умови повинні виконуватись для відношень третьої нормальної форми?",
+      "options": [
+        "Відношення перебуває в 2НФ і відсутні транзитивні залежності неключових атрибутів від первинного ключа",
+        "Відсутні багатозначні залежності",
+        "Усі атрибути є атомарними",
+        "Відсутні будь-які залежності з'єднання"
+      ],
+      "correct": "Відношення перебуває в 2НФ і відсутні транзитивні залежності неключових атрибутів від первинного ключа"
+    },
+    {
+      "id": 168,
+      "type": "single_choice",
+      "text": "Який вираз в SELECT забезпечує впорядковування результатів вибірки?",
+      "options": [
+        "ORDER BY",
+        "GROUP BY",
+        "ARRANGE BY",
+        "SORT BY"
+      ],
+      "correct": "ORDER BY"
+    },
+    {
+      "id": 169,
+      "type": "single_choice",
+      "text": "Який вираз в SELECT забезпечує групування результатів вибірки?",
+      "options": [
+        "GROUP BY",
+        "CLUSTER BY",
+        "UNIFY BY",
+        "ORDER BY"
+      ],
+      "correct": "GROUP BY"
+    },
+    {
+      "id": 170,
+      "type": "single_choice",
+      "text": "Яка вираз в SELECT накладає умови на записи в таблицях?",
+      "options": [
+        "CONDITION",
+        "HAVING",
+        "FILTER",
+        "WHERE"
+      ],
+      "correct": "WHERE"
+    },
+    {
+      "id": 171,
+      "type": "single_choice",
+      "text": "Який вираз в SELECT накладає умови на результати групування?",
+      "options": [
+        "CHECK",
+        "HAVING",
+        "GROUP FILTER",
+        "WHERE"
+      ],
+      "correct": "HAVING"
+    },
+    {
+      "id": 172,
+      "type": "single_choice",
+      "text": "Яка з команд SQL використовується для вибірки даних?",
+      "options": [
+        "EXTRACT",
+        "GET",
+        "FETCH",
+        "SELECT"
+      ],
+      "correct": "SELECT"
+    },
+    {
+      "id": 173,
+      "type": "single_choice",
+      "text": "Яка з команд SQL використовується для видалення даних?",
+      "options": [
+        "CLEAR",
+        "DELETE",
+        "REMOVE",
+        "DROP"
+      ],
+      "correct": "DELETE"
+    },
+    {
+      "id": 174,
+      "type": "single_choice",
+      "text": "Яка з команд SQL використовується для доповнення даних?",
+      "options": [
+        "ADD",
+        "INSERT",
+        "UPDATE",
+        "APPEND"
+      ],
+      "correct": "INSERT"
+    },
+    {
+      "id": 175,
+      "type": "single_choice",
+      "text": "Яка з команд SQL використовується для поновлення (корегування) даних?",
+      "options": [
+        "REFRESH",
+        "UPDATE",
+        "ALTER",
+        "MODIFY"
+      ],
+      "correct": "UPDATE"
+    },
+    {
+      "id": 176,
+      "type": "single_choice",
+      "text": "Який вираз (модифікатор) в SELECT забезпечує вибір унікальних значень?",
+      "options": [
+        "UNIQUE",
+        "DISTINCT",
+        "DIFFERENT",
+        "ONLY"
+      ],
+      "correct": "DISTINCT"
+    },
+    {
+      "id": 177,
+      "type": "single_choice",
+      "text": "Який вираз (модифікатор) в SELECT здійснює підміну назв колонок результатів вибірки?",
+      "options": [
+        "ALIAS",
+        "AS (псевдонім / аліас)",
+        "RENAME",
+        "CHANGE"
+      ],
+      "correct": "AS (псевдонім / аліас)"
+    }
+  ]
+}
