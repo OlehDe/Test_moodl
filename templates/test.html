@@ -154,7 +154,7 @@
         <nav class="navbar">
             <a href="{{ url_for('index') }}" class="navbar-brand"><span>📚</span> ExamTests</a>
             <div class="navbar-links">
-                <a href="{{ url_for('index') }}">Перервати спробу</a>
+                <a href="{{ category_url_for(current_test) }}" class="nav-back" title="Вийти з тесту без збереження">← Назад (перервати спробу)</a>
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
             </div>
         </nav>

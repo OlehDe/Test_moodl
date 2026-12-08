@@ -50,6 +50,7 @@
                 <span>📚</span> ExamTests
             </a>
             <div class="navbar-links">
+                <a href="{{ category_url_for(filename) }}" class="nav-back">← Назад</a>
                 <a href="{{ url_for('index') }}">На головну</a>
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
             </div>
@@ -153,7 +154,7 @@
             {% endfor %}
 
             <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
-                <a href="{{ url_for('index') }}" class="btn">🏠 Повернутися до списку тестів</a>
+                <a href="{{ category_url_for(filename) }}" class="btn">🏠 Повернутися до списку тестів</a>
                 {% if filename %}
                     <a href="{{ url_for('take_test', filename=filename) }}" class="btn btn-secondary">🔄 Пройти ще раз</a>
                 {% else %}

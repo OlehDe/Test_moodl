@@ -7,41 +7,6 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='theme.js') }}"></script>
     <style>
-        .tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-        }
-        .tab-btn {
-            background: none;
-            border: none;
-            padding: 8px 20px;
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            cursor: pointer;
-            border-radius: var(--radius-pill);
-            transition: all var(--transition);
-            box-shadow: none;
-        }
-        .tab-btn:hover {
-            background: var(--bg-warm);
-            color: var(--text);
-            transform: none;
-            box-shadow: none;
-        }
-        .tab-btn.active {
-            background: var(--primary-light);
-            color: var(--link);
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
         .empty-state {
             text-align: center;
             padding: 48px 24px;
@@ -85,6 +50,9 @@
                 <span>📚</span> ExamTests
             </a>
             <div class="navbar-links">
+                {% if breadcrumbs %}
+                    <a href="{% if breadcrumbs|length > 1 %}{{ url_for('category', folder_path=breadcrumbs[-2].path) }}{% else %}{{ url_for('index') }}{% endif %}" class="nav-back">← Назад</a>
+                {% endif %}
                 <a href="{{ url_for('index') }}">Мої курси</a>
                 <span class="nav-separator">|</span>
                 <a href="{{ url_for('help') }}">Допомога</a>
@@ -93,105 +61,89 @@
         </nav>
 
         <div class="card">
+            {% if breadcrumbs %}
+            <nav class="breadcrumbs" aria-label="Шлях">
+                <a href="{{ url_for('index') }}">Мої курси</a>
+                {% for crumb in breadcrumbs %}
+                    <span class="crumb-sep">/</span>
+                    {% if loop.last %}
+                        <span class="crumb-current">{{ crumb.name }}</span>
+                    {% else %}
+                        <a href="{{ url_for('category', folder_path=crumb.path) }}">{{ crumb.name }}</a>
+                    {% endif %}
+                {% endfor %}
+            </nav>
+            {% endif %}
+
             <div class="page-header">
-                <h1>Доступні тести</h1>
-                <p class="subtitle">Оберіть тест, щоб розпочати проходження</p>
+                <h1>{{ node.name or 'Мої курси' }}</h1>
+                <p class="subtitle">
+                    {% if subfolders and not normal_tests and not random_tests %}
+                        Оберіть категорію
+                    {% elif subfolders %}
+                        Оберіть категорію або тест
+                    {% else %}
+                        Оберіть тест, щоб розпочати проходження
+                    {% endif %}
+                </p>
             </div>
 
-            <div class="tabs">
-                <button class="tab-btn active" data-tab="normal">📘 Звичайні тести</button>
-                <button class="tab-btn" data-tab="random">🎲 З перемішуванням питань</button>
-            </div>
-
-            <!-- Вкладка звичайних тестів -->
-            <div id="tab-normal" class="tab-content active">
-                {% if normal_tests %}
-                    {% set normal_by_category = normal_tests|groupby('category') %}
-                    {% for category, tests in normal_by_category %}
-                        <h2 class="test-category-title">{{ category }}</h2>
-                        <ul class="test-grid">
-                            {% for test in tests %}
-                                <li>
-                                    <a href="{{ url_for('take_test', filename=test.path) }}" class="test-card">
-                                        <div class="test-icon">📝</div>
-                                        <div class="test-info">
-                                            <div class="test-title">{{ test.title }}</div>
-                                            <div class="test-meta">
-                                                {% if test.questions_count %}
-                                                    {{ test.questions_count }} пит.
-                                                {% endif %}
-                                                {% if test.max_score %}
-                                                    ({{ test.max_score }} балів)
-                                                {% endif %}
-                                                <span class="badge">Без перемішування</span>
-                                            </div>
-                                        </div>
-                                        <span class="test-arrow">→</span>
-                                    </a>
-                                </li>
-                            {% endfor %}
-                        </ul>
-                    {% endfor %}
-                {% else %}
-                    <div class="empty-state">
-                        <div class="empty-icon">📭</div>
-                        <p>Немає звичайних тестів.</p>
-                    </div>
+            {% if subfolders %}
+                {% if normal_tests or random_tests %}
+                    <h2 class="test-category-title">Категорії</h2>
                 {% endif %}
-            </div>
-
-            <!-- Вкладка тестів із перемішуванням -->
-            <div id="tab-random" class="tab-content">
-                {% if random_tests %}
-                    {% set random_by_category = random_tests|groupby('category') %}
-                    {% for category, tests in random_by_category %}
-                        <h2 class="test-category-title">{{ category }}</h2>
-                        <ul class="test-grid">
-                            {% for test in tests %}
-                                <li>
-                                    <a href="{{ url_for('take_test', filename=test.path) }}" class="test-card">
-                                        <div class="test-icon">🎲</div>
-                                        <div class="test-info">
-                                            <div class="test-title">{{ test.title }}</div>
-                                            <div class="test-meta">
-                                                {% if test.questions_count %}
-                                                    {{ test.questions_count }} пит.
-                                                {% endif %}
-                                                {% if test.max_score %}
-                                                    ({{ test.max_score }} балів)
-                                                {% endif %}
-                                                <span class="badge">Питання перемішані</span>
-                                            </div>
-                                        </div>
-                                        <span class="test-arrow">→</span>
-                                    </a>
-                                </li>
-                            {% endfor %}
-                        </ul>
+                <ul class="test-grid">
+                    {% for sub in subfolders %}
+                        <li>
+                            <a href="{{ url_for('category', folder_path=sub.path) }}" class="test-card">
+                                <div class="test-icon">📁</div>
+                                <div class="test-info">
+                                    <div class="test-title">{{ sub.name }}</div>
+                                    <div class="test-meta">
+                                        Тестів: {{ sub.tests_total }}
+                                        {% if sub.subfolders %}
+                                            <span class="badge">Підкатегорій: {{ sub.subfolders }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <span class="test-arrow">→</span>
+                            </a>
+                        </li>
                     {% endfor %}
-                {% else %}
-                    <div class="empty-state">
-                        <div class="empty-icon">🎲</div>
-                        <p>Немає тестів із перемішуванням.</p>
-                    </div>
+                </ul>
+            {% endif %}
+
+            {% set all_tests = (normal_tests + random_tests)|sort(attribute='title') %}
+            {% if all_tests %}
+                {% if subfolders %}
+                    <h2 class="test-category-title">Тести</h2>
                 {% endif %}
-            </div>
+                <ul class="test-grid">
+                    {% for test in all_tests %}
+                        <li>
+                            <a href="{{ url_for('take_test', filename=test.path) }}" class="test-card">
+                                <div class="test-icon">{{ '🎲' if test.is_random else '📝' }}</div>
+                                <div class="test-info">
+                                    <div class="test-title">{{ test.title }}</div>
+                                    <div class="test-meta">
+                                        {% if test.questions_count %}{{ test.questions_count }} пит.{% endif %}
+                                        {% if test.max_score %}({{ test.max_score }} балів){% endif %}
+                                        <span class="badge">{{ 'Питання перемішані' if test.is_random else 'Без перемішування' }}</span>
+                                    </div>
+                                </div>
+                                <span class="test-arrow">→</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% elif not subfolders %}
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <p>У цій папці поки немає тестів.</p>
+                </div>
+            {% endif %}
         </div>
     </div>
 
-    <script>
-        const tabs = document.querySelectorAll('.tab-btn');
-        const contents = document.querySelectorAll('.tab-content');
-
-        tabs.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tabId = btn.getAttribute('data-tab');
-                tabs.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                contents.forEach(content => content.classList.remove('active'));
-                document.getElementById(`tab-${tabId}`).classList.add('active');
-            });
-        });
-    </script>
 </body>
 </html>

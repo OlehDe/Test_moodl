@@ -3,7 +3,7 @@ import os
 import random
 import copy
 from glob import glob
-from flask import Flask, render_template, request, session, url_for, jsonify
+from flask import Flask, render_template, request, session, url_for, jsonify, abort
 from markupsafe import Markup
 
 app = Flask(__name__)
@@ -73,18 +73,91 @@ def get_all_test_files():
     return tests
 
 
+# ---------------------------------------------------------------------------
+# Категорії = папки. Структура: tests/<Категорія>/<Підкатегорія>/.../тест.json
+# Перша папка в TEST_DIRS ('tests', 'sort') у дерево не потрапляє — вона лише корінь.
+# ---------------------------------------------------------------------------
+
+def _split_path(path):
+    return path.replace('\\', '/').split('/')
+
+
+def build_category_tree():
+    """Будує дерево папок за шляхами тестових файлів."""
+    root = {'name': '', 'path': '', 'children': {}, 'tests': []}
+    for test in get_all_test_files():
+        parts = _split_path(test['path'])
+        folders = parts[1:-1]           # без кореня (tests/sort) і без імені файлу
+        node = root
+        current = [parts[0]]
+        for folder in folders:
+            current.append(folder)
+            path = '/'.join(current)
+            node = node['children'].setdefault(
+                path, {'name': folder, 'path': path, 'children': {}, 'tests': []})
+        node['tests'].append(test)
+    return root
+
+
+def _count_tests(node):
+    return len(node['tests']) + sum(_count_tests(c) for c in node['children'].values())
+
+
+def _find_node(root, folder_path):
+    """Шукає папку в дереві. Шлях береться лише з реально існуючих файлів,
+    тому вийти за межі тестових папок неможливо."""
+    parts = _split_path(folder_path.strip('/'))
+    node = root
+    for i in range(2, len(parts) + 1):
+        node = node['children'].get('/'.join(parts[:i]))
+        if node is None:
+            return None
+    return node if len(parts) >= 2 else None
+
+
+def _render_folder(node, breadcrumbs):
+    subfolders = sorted(
+        ({'name': c['name'], 'path': c['path'],
+          'tests_total': _count_tests(c), 'subfolders': len(c['children'])}
+         for c in node['children'].values()),
+        key=lambda c: c['name'].casefold())
+    tests = sorted(node['tests'], key=lambda t: t['title'].casefold())
+    return render_template('index.html',
+                           node=node,
+                           breadcrumbs=breadcrumbs,
+                           subfolders=subfolders,
+                           normal_tests=[t for t in tests if not t['is_random']],
+                           random_tests=[t for t in tests if t['is_random']])
+
+
 @app.route('/')
 def index():
     # Очищаємо будь-які залишки попереднього тесту
     session.pop('current_test', None)
     session.pop('current_recipe', None)
+    return _render_folder(build_category_tree(), [])
 
-    all_tests = get_all_test_files()
-    normal_tests = [t for t in all_tests if not t['is_random']]
-    random_tests = [t for t in all_tests if t['is_random']]
-    return render_template('index.html',
-                           normal_tests=normal_tests,
-                           random_tests=random_tests)
+
+@app.route('/category/<path:folder_path>')
+def category(folder_path):
+    session.pop('current_test', None)
+    session.pop('current_recipe', None)
+    node = _find_node(build_category_tree(), folder_path)
+    if node is None:
+        abort(404)
+    parts = _split_path(node['path'])
+    breadcrumbs = [{'name': parts[i - 1], 'path': '/'.join(parts[:i])}
+                   for i in range(2, len(parts) + 1)]
+    return _render_folder(node, breadcrumbs)
+
+
+@app.template_global()
+def category_url_for(filename):
+    """Посилання на папку, в якій лежить тест (для кнопок «назад»)."""
+    parts = _split_path(filename or '')
+    if len(parts) > 2:
+        return url_for('category', folder_path='/'.join(parts[:-1]))
+    return url_for('index')
 
 
 # ---------------------------------------------------------------------------

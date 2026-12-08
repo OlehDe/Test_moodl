@@ -85,6 +85,7 @@
                 <span>📚</span> ExamTests
             </a>
             <div class="navbar-links">
+                <a href="{{ url_for('index') }}" class="nav-back" onclick="if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) { history.back(); return false; }">← Назад</a>
                 <a href="{{ url_for('index') }}">Мої курси</a>
                 <span class="nav-separator">|</span>
                 <a href="{{ url_for('help') }}">Допомога</a>
