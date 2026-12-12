@@ -273,6 +273,41 @@
       "distractors": [
         "Map"
       ]
+    },
+    {
+      "id": 10,
+      "type": "matching",
+      "text": "Вкажіть відповідність алгоритмів та їх складності",
+      "pairs": [
+        {
+          "left": "Bubble Sort",
+          "right": "O(n²)"
+        },
+        {
+          "left": "Merge Sort",
+          "right": "O(n · log n)"
+        },
+        {
+          "left": "Quick Sort (середній випадок)",
+          "right": "O(n · log n)"
+        },
+        {
+          "left": "Бінарний пошук",
+          "right": "O(log n)"
+        },
+        {
+          "left": "Доступ до елемента масиву за індексом",
+          "right": "O(1)"
+        }
+      ],
+      "correct": [
+        "O(n²)",
+        "O(n · log n)",
+        "O(n · log n)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "distractors": []
     }
   ]
 }
