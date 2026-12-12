@@ -2,7 +2,8 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1E293B">
     <title>Результат – {{ test.title }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='theme.js') }}"></script>
@@ -153,7 +154,7 @@
                 </div>
             {% endfor %}
 
-            <div style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <div class="result-actions" style="margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap;">
                 <a href="{{ category_url_for(filename) }}" class="btn">🏠 Повернутися до списку тестів</a>
                 {% if filename %}
                     <a href="{{ url_for('take_test', filename=filename) }}" class="btn btn-secondary">🔄 Пройти ще раз</a>

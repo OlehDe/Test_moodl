@@ -2,7 +2,8 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1E293B">
     <title>Тестування – ExamTests</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='theme.js') }}"></script>
@@ -86,7 +87,7 @@
             </a>
             <div class="navbar-links">
                 <a href="{{ url_for('index') }}" class="nav-back" onclick="if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) { history.back(); return false; }">← Назад</a>
-                <a href="{{ url_for('index') }}">Мої курси</a>
+                <a href="{{ url_for('index') }}" class="nav-home">Мої курси</a>
                 <span class="nav-separator">|</span>
                 <a href="{{ url_for('help') }}">Допомога</a>
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>

@@ -2,7 +2,8 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1E293B">
     <title>{{ test.title }} – Проходження тесту</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <script src="{{ url_for('static', filename='theme.js') }}"></script>
@@ -154,7 +155,7 @@
         <nav class="navbar">
             <a href="{{ url_for('index') }}" class="navbar-brand"><span>📚</span> ExamTests</a>
             <div class="navbar-links">
-                <a href="{{ category_url_for(current_test) }}" class="nav-back" title="Вийти з тесту без збереження">← Назад (перервати спробу)</a>
+                <a href="{{ category_url_for(current_test) }}" class="nav-back" title="Вийти з тесту без збереження">← Назад<span class="nav-back-extra"> (перервати спробу)</span></a>
                 <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Перемкнути тему">🌙</button>
             </div>
         </nav>
@@ -201,7 +202,8 @@
                                 {{ choice_options(q, 'checkbox') }}
                             {% elif qtype == 'open_text' %}
                                 <input type="text" name="q{{ q.id }}" class="text-input question-input"
-                                       placeholder="Ваша відповідь..." autocomplete="off">
+                                       placeholder="Ваша відповідь..." autocomplete="off"
+                                       autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
                             {% elif qtype == 'matching' %}
                                 {# Список правих частин (разом із зайвими) рахуємо один раз для питання #}
                                 {% set rights = q.shuffled_rights if q.shuffled_rights else (q.pairs | map(attribute='right') | list) %}
@@ -264,7 +266,8 @@
                 </ul>
             </aside>
 
-            <button id="sidebar-toggle-btn" type="button" class="sidebar-toggle-btn" title="Показати список питань">☰</button>
+            <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+            <button id="sidebar-toggle-btn" type="button" class="sidebar-toggle-btn" title="Показати список питань" aria-label="Список питань">☰</button>
         </div>
     </div>
 
@@ -281,6 +284,7 @@
         const sidebarList = $('question-nav-list');
         const toggleBtn = $('sidebar-toggle-btn');
         const closeBtn = $('close-sidebar-btn');
+        const backdrop = $('sidebar-backdrop');
         const progressBar = $('progress-bar');
         const progressPercent = $('progress-percent');
         const navItems = new Map(
@@ -421,22 +425,29 @@
 
         function syncSidebar() {
             const mobile = isMobile();
+            if (!mobile) document.body.classList.remove('sidebar-open');
             sidebar.classList.toggle('visible', !mobile);
             toggleBtn.style.display = mobile ? 'flex' : 'none';
         }
 
         function openSidebar() {
             sidebar.classList.add('visible');
+            document.body.classList.add('sidebar-open');
             toggleBtn.style.display = 'none';
         }
 
         function closeSidebar() {
             sidebar.classList.remove('visible');
+            document.body.classList.remove('sidebar-open');
             if (isMobile()) toggleBtn.style.display = 'flex';
         }
 
         toggleBtn.addEventListener('click', openSidebar);
         closeBtn.addEventListener('click', closeSidebar);
+        backdrop.addEventListener('click', closeSidebar);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isMobile() && sidebar.classList.contains('visible')) closeSidebar();
+        });
 
         sidebarList.addEventListener('click', (e) => {
             const link = e.target.closest('a');
