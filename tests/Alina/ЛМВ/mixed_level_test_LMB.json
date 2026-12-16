@@ -1,0 +1,11 @@
+{
+  "title": "Змішаний тест (рандомний порядок)",
+  "setting": "random",
+  "category": "ЛМВ",
+  "passing_score": 25,
+  "sources": [
+    {"file": "tests/Alina/ЛМВ/Random/hci_level1.json", "count": 20, "weight": 1},
+    {"file": "tests/Alina/ЛМВ/Random/hci_level2.json", "count": 5, "weight": 2},
+    {"file": "tests/Alina/ЛМВ/Random/hci_level3.json", "count": 5, "weight": 2}
+  ]
+}
