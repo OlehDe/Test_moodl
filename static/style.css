@@ -1322,3 +1322,174 @@ img {
         max-width: 100%;
     }
 }
+/* ======================================================
+   ДОДАТКОВІ СТИЛІ: модалка Random/Sort, плаваюча кнопка
+   "Завершити", підсвітка правильних/неправильних варіантів
+   ====================================================== */
+
+/* --- Модальне вікно вибору режиму --- */
+.mode-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition);
+}
+.mode-modal-backdrop.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+.mode-modal {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow-lg);
+    padding: 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    transform: translateY(12px) scale(0.98);
+    transition: transform var(--transition-spring);
+}
+.mode-modal-backdrop.visible .mode-modal {
+    transform: translateY(0) scale(1);
+}
+.mode-modal h2 {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    color: var(--text);
+}
+.mode-modal p {
+    margin: 0 0 20px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+.mode-modal-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.mode-modal-actions .mode-btn {
+    flex: 1 1 150px;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+.mode-modal-actions .mode-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--link);
+    transform: translateY(-2px);
+}
+.mode-modal-actions .mode-btn .mode-emoji {
+    display: block;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+/* --- Плаваюча панель дій: завжди доступне "Завершити спробу" --- */
+.floating-actions {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+}
+.floating-actions .fab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: var(--card-shadow-lg);
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+.floating-actions .fab-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+.floating-actions .fab-btn.fab-secondary {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+.floating-actions .fab-btn.fab-secondary:hover {
+    background: var(--error-light);
+    color: var(--error);
+    border-color: var(--error);
+}
+@media (max-width: 640px) {
+    .floating-actions {
+        right: 12px;
+        bottom: 12px;
+    }
+    .floating-actions .fab-btn {
+        padding: 12px 14px;
+        font-size: 0;
+    }
+    .floating-actions .fab-btn .fab-label {
+        font-size: 0;
+    }
+    .floating-actions .fab-btn .fab-icon {
+        font-size: 1.3rem;
+    }
+}
+
+/* --- Підтвердження завершення/перепроходження --- */
+.confirm-modal .mode-modal-actions .mode-btn.danger {
+    border-color: var(--error);
+    color: var(--error-text, var(--error));
+}
+.confirm-modal .mode-modal-actions .mode-btn.danger:hover {
+    background: var(--error-light);
+}
+
+/* --- Підсвітка варіантів відповіді після перевірки питання --- */
+.option-label.option-correct {
+    background: var(--success-bg);
+    border: 1px solid var(--success);
+    border-radius: var(--radius-sm);
+    color: var(--success-text, var(--success));
+    padding: 6px 10px;
+    display: inline-flex;
+}
+.option-label.option-incorrect {
+    background: var(--error-bg);
+    border: 1px solid var(--error);
+    border-radius: var(--radius-sm);
+    color: var(--error-text, var(--error));
+    padding: 6px 10px;
+    display: inline-flex;
+    text-decoration: line-through;
+    text-decoration-color: var(--error);
+}
+.option-label.option-missed {
+    background: var(--success-light);
+    border: 1px dashed var(--success);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    display: inline-flex;
+}

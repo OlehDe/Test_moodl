@@ -33,7 +33,7 @@ def shuffle_filter(lst):
     return new_lst
 
 
-TEST_DIRS = ['tests', 'sort']
+TEST_DIRS = ['tests', 'All']
 
 
 def get_all_test_files():
@@ -75,7 +75,7 @@ def get_all_test_files():
 
 # ---------------------------------------------------------------------------
 # Категорії = папки. Структура: tests/<Категорія>/<Підкатегорія>/.../тест.json
-# Перша папка в TEST_DIRS ('tests', 'sort') у дерево не потрапляє — вона лише корінь.
+# Перша папка в TEST_DIRS ('tests', 'All') у дерево не потрапляє — вона лише корінь.
 # ---------------------------------------------------------------------------
 
 def _split_path(path):
@@ -87,7 +87,7 @@ def build_category_tree():
     root = {'name': '', 'path': '', 'children': {}, 'tests': []}
     for test in get_all_test_files():
         parts = _split_path(test['path'])
-        folders = parts[1:-1]           # без кореня (tests/sort) і без імені файлу
+        folders = parts[1:-1]           # без кореня (tests/All) і без імені файлу
         node = root
         current = [parts[0]]
         for folder in folders:

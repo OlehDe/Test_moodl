@@ -139,6 +139,34 @@
     </style>
 </head>
 <body>
+
+    <!-- Модалка вибору режиму проходження (Random/Sort) -->
+    <div id="mode-modal-backdrop" class="mode-modal-backdrop">
+        <div class="mode-modal">
+            <h2>Як проходити тест?</h2>
+            <p>Обери режим порядку питань для цієї спроби.</p>
+            <div class="mode-modal-actions">
+                <button type="button" class="mode-btn" data-mode="random">
+                    <span class="mode-emoji">🎲</span>Random
+                </button>
+                <button type="button" class="mode-btn" data-mode="sort">
+                    <span class="mode-emoji">📋</span>Sort
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Підтвердження завершення/перепроходження спроби -->
+    <div id="confirm-modal-backdrop" class="mode-modal-backdrop confirm-modal">
+        <div class="mode-modal">
+            <h2 id="confirm-modal-title">Завершити спробу?</h2>
+            <p id="confirm-modal-text">Тест буде відправлено на перевірку з поточними відповідями.</p>
+            <div class="mode-modal-actions">
+                <button type="button" class="mode-btn" id="confirm-modal-cancel">Скасувати</button>
+                <button type="button" class="mode-btn danger" id="confirm-modal-ok">Так, завершити</button>
+            </div>
+        </div>
+    </div>
 {% set current_test = session.get('current_test', '') %}
 
 {# Спільний макрос для radio / checkbox варіантів #}
@@ -267,7 +295,12 @@
             </aside>
 
             <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
-            <button id="sidebar-toggle-btn" type="button" class="sidebar-toggle-btn" title="Показати список питань" aria-label="Список питань">☰</button>
+            <div class="floating-actions">
+                <button id="finish-test-btn" type="button" class="fab-btn">
+                    <span class="fab-icon">🏁</span><span class="fab-label fab-text">Завершити спробу</span>
+                </button>
+                <button id="sidebar-toggle-btn" type="button" class="sidebar-toggle-btn" title="Показати список питань" aria-label="Список питань">☰</button>
+            </div>
         </div>
     </div>
 
@@ -292,6 +325,27 @@
         );
 
         const correctSet = new Set();
+
+        /* ---------- Підсвітка варіантів відповіді ---------- */
+        function clearHighlights(block) {
+            block.querySelectorAll('.option-label').forEach(l =>
+                l.classList.remove('option-correct', 'option-incorrect', 'option-missed'));
+        }
+
+        function highlightChoices(block, qtype, selectedValues, correctValue) {
+            if (!['single_choice', 'multiple_choice', 'multi_select'].includes(qtype)) return;
+            const correctVals = new Set(Array.isArray(correctValue) ? correctValue : [correctValue]);
+            const selectedVals = new Set(selectedValues || []);
+            block.querySelectorAll('.option-label').forEach(label => {
+                const input = label.querySelector('input');
+                if (!input) return;
+                const isSelected = selectedVals.has(input.value);
+                const isCorrect = correctVals.has(input.value);
+                if (isSelected && isCorrect) label.classList.add('option-correct');
+                else if (isSelected && !isCorrect) label.classList.add('option-incorrect');
+                else if (!isSelected && isCorrect) label.classList.add('option-missed');
+            });
+        }
 
         /* ---------- Прогрес ---------- */
         function updateProgress() {
@@ -361,6 +415,7 @@
                 return;
             }
 
+            clearHighlights(block);
             btn.disabled = true;
             try {
                 const url = `/check_answer/${encodeURIComponent(testFile)}/${qid}`;
@@ -368,6 +423,8 @@
                 const data = await response.json();
 
                 if (data.error) throw new Error(data.error);
+
+                if (qtype !== 'matching') highlightChoices(block, qtype, answer, data.correct_answer);
 
                 if (data.correct) {
                     showResult(resultSpan, '✅ Правильно!', 'correct');
@@ -461,6 +518,78 @@
         window.addEventListener('resize', syncSidebar);
         syncSidebar();
         updateProgress();
+
+        /* ---------- Модалка Random/Sort ---------- */
+        const modeBackdrop = $('mode-modal-backdrop');
+        const params = new URLSearchParams(location.search);
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function applyMode(mode) {
+            if (mode === 'random') {
+                const blocks = [...form.querySelectorAll('.question-block')];
+                const order = shuffleArray(blocks.map((_, i) => i));
+                const parent = blocks[0] ? blocks[0].parentNode : null;
+                if (parent) {
+                    order.forEach(origIdx => parent.appendChild(blocks[origIdx]));
+                }
+                // синхронізуємо нумерацію "Питання N" та бічну панель з новим порядком
+                const sidebarLis = [...sidebarList.querySelectorAll('li')];
+                const liByQid = new Map(sidebarLis.map(li => [li.dataset.qid, li]));
+                parent && [...parent.querySelectorAll('.question-block')].forEach((b, i) => {
+                    const legend = b.querySelector('legend');
+                    if (legend) legend.textContent = 'Питання ' + (i + 1);
+                    const li = liByQid.get(b.dataset.qid);
+                    if (li) {
+                        sidebarList.appendChild(li);
+                        const a = li.querySelector('a');
+                        if (a) a.textContent = i + 1;
+                    }
+                });
+            }
+            const url = new URL(location.href);
+            url.searchParams.set('mode', mode);
+            history.replaceState({}, '', url);
+        }
+
+        const savedMode = params.get('mode');
+        if (savedMode === 'random' || savedMode === 'sort') {
+            if (savedMode === 'random') applyMode('random');
+        } else {
+            modeBackdrop.classList.add('visible');
+            modeBackdrop.querySelectorAll('.mode-btn').forEach(b => {
+                b.addEventListener('click', () => {
+                    applyMode(b.dataset.mode);
+                    modeBackdrop.classList.remove('visible');
+                });
+            });
+        }
+
+        /* ---------- Завершення / підтвердження ---------- */
+        const finishBtn = $('finish-test-btn');
+        const confirmBackdrop = $('confirm-modal-backdrop');
+        const confirmOk = $('confirm-modal-ok');
+        const confirmCancel = $('confirm-modal-cancel');
+
+        finishBtn.addEventListener('click', () => {
+            confirmBackdrop.classList.add('visible');
+        });
+        confirmCancel.addEventListener('click', () => {
+            confirmBackdrop.classList.remove('visible');
+        });
+        confirmBackdrop.addEventListener('click', (e) => {
+            if (e.target === confirmBackdrop) confirmBackdrop.classList.remove('visible');
+        });
+        confirmOk.addEventListener('click', () => {
+            confirmBackdrop.classList.remove('visible');
+            form.requestSubmit ? form.requestSubmit() : form.submit();
+        });
     })();
     </script>
 </body>
