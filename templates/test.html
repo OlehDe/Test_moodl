@@ -276,7 +276,7 @@
                     </div>
                     {% endfor %}
 
-                    <button type="submit" class="btn">Завершити спробу</button>
+                    <noscript><button type="submit" class="btn">Завершити спробу</button></noscript>
                 </form>
             </div>
 
@@ -330,21 +330,77 @@
         function clearHighlights(block) {
             block.querySelectorAll('.option-label').forEach(l =>
                 l.classList.remove('option-correct', 'option-incorrect', 'option-missed'));
+            block.querySelectorAll('.match-row').forEach(r =>
+                r.classList.remove('match-row-correct', 'match-row-incorrect'));
+        }
+
+        function highlightMatchingRows(block, userAnswers, correctValue) {
+            // correct_answer приходить рядком "ліва – права; ліва – права; ..."
+            const correctMap = new Map();
+            normalizeCorrect(correctValue).forEach(item => {
+                const sepIdx = item.lastIndexOf(' – ');
+                if (sepIdx === -1) return;
+                correctMap.set(item.slice(0, sepIdx).trim(), item.slice(sepIdx + 3).trim());
+            });
+            if (!correctMap.size) return;
+            block.querySelectorAll('.match-row').forEach(row => {
+                const leftText = (row.querySelector('td:first-child')?.textContent || '').trim();
+                const idx = row.dataset.idx;
+                const userValue = userAnswers ? userAnswers[idx] : null;
+                const expected = correctMap.get(leftText);
+                if (expected === undefined || userValue === undefined) return;
+                row.classList.add(userValue === expected ? 'match-row-correct' : 'match-row-incorrect');
+            });
+        }
+
+        function normalizeCorrect(correctValue) {
+            // Сервер може повертати correct_answer як масив АБО як рядок
+            // "варіант1; варіант2; варіант3" (як для matching) — враховуємо обидва випадки.
+            if (Array.isArray(correctValue)) return correctValue;
+            const str = String(correctValue == null ? '' : correctValue);
+            if (str.includes('; ')) return str.split('; ').filter(Boolean);
+            return [str];
+        }
+
+        function normText(s) {
+            // Прибираємо різницю між прямими/фігурними лапками-апострофами та зайвими пробілами,
+            // щоб порівняння варіантів не ламалось через кодування символів.
+            return String(s == null ? '' : s)
+                .replace(/[\u2018\u2019\u02BC\u00B4`]/g, "'")
+                .replace(/[\u201C\u201D]/g, '"')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function buildCorrectHaystack(correctValue) {
+            // correct_answer від сервера буває масивом АБО одним рядком, склеєним
+            // невідомим розділювачем — а деякі варіанти відповіді самі містять
+            // кому чи крапку з комою всередині тексту, тому розбивати рядок на
+            // частини небезпечно. Натомість перевіряємо повний текст кожного
+            // варіанта як підрядок у суцільному нормалізованому рядку.
+            if (Array.isArray(correctValue)) return correctValue.map(normText).join(' \u241F ');
+            return normText(correctValue == null ? '' : correctValue);
         }
 
         function highlightChoices(block, qtype, selectedValues, correctValue) {
             if (!['single_choice', 'multiple_choice', 'multi_select'].includes(qtype)) return;
-            const correctVals = new Set(Array.isArray(correctValue) ? correctValue : [correctValue]);
-            const selectedVals = new Set(selectedValues || []);
+            const haystack = buildCorrectHaystack(correctValue);
+            const selectedVals = new Set((selectedValues || []).map(normText));
             block.querySelectorAll('.option-label').forEach(label => {
                 const input = label.querySelector('input');
                 if (!input) return;
-                const isSelected = selectedVals.has(input.value);
-                const isCorrect = correctVals.has(input.value);
+                const val = normText(input.value);
+                const isSelected = selectedVals.has(val);
+                const isCorrect = val.length > 0 && haystack.includes(val);
                 if (isSelected && isCorrect) label.classList.add('option-correct');
                 else if (isSelected && !isCorrect) label.classList.add('option-incorrect');
                 else if (!isSelected && isCorrect) label.classList.add('option-missed');
             });
+            if (selectedVals.size && [...selectedVals].every(v => !haystack.includes(v))) {
+                console.warn('[highlightChoices] Жодна вибрана відповідь не збіглась з correct_answer. Перевірте формат даних з сервера:', {
+                    selected: [...selectedVals], haystack
+                });
+            }
         }
 
         /* ---------- Прогрес ---------- */
@@ -424,7 +480,11 @@
 
                 if (data.error) throw new Error(data.error);
 
-                if (qtype !== 'matching') highlightChoices(block, qtype, answer, data.correct_answer);
+                if (qtype !== 'matching') {
+                    highlightChoices(block, qtype, answer, data.correct_answer);
+                } else {
+                    highlightMatchingRows(block, answer, data.correct_answer);
+                }
 
                 if (data.correct) {
                     showResult(resultSpan, '✅ Правильно!', 'correct');

@@ -1402,14 +1402,18 @@ img {
 
 /* --- Плаваюча панель дій: завжди доступне "Завершити спробу" --- */
 .floating-actions {
-    position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 900;
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 900 !important;
     display: flex;
     flex-direction: column;
     gap: 10px;
     align-items: flex-end;
+    margin: 0 !important;
+    width: auto !important;
 }
 .floating-actions .fab-btn {
     display: flex;
@@ -1492,4 +1496,20 @@ img {
     border-radius: var(--radius-sm);
     padding: 6px 10px;
     display: inline-flex;
+}
+
+/* --- Підсвітка рядків matching (рівень 3) --- */
+.match-row.match-row-correct {
+    background: var(--success-bg);
+}
+.match-row.match-row-correct td:first-child {
+    border-left: 3px solid var(--success);
+    padding-left: 8px;
+}
+.match-row.match-row-incorrect {
+    background: var(--error-bg);
+}
+.match-row.match-row-incorrect td:first-child {
+    border-left: 3px solid var(--error);
+    padding-left: 8px;
 }
