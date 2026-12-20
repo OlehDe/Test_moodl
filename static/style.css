@@ -679,6 +679,21 @@ input[type="checkbox"]:checked {
     border-color: var(--primary);
     color: var(--primary);
 }
+.clear-btn {
+    min-height: 42px;
+    padding: 9px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+.clear-btn:hover {
+    background: var(--bg-warm);
+    border-color: var(--text-secondary);
+    color: var(--text);
+}
 .check-result {
     display: inline-flex;
     align-items: center;
@@ -750,7 +765,16 @@ fieldset > label.option-label.option-missed::before {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     z-index: 90;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
 }
+.question-sidebar::-webkit-scrollbar { width: 8px; }
+.question-sidebar::-webkit-scrollbar-track { background: transparent; }
+.question-sidebar::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    border-radius: 10px;
+}
+.question-sidebar::-webkit-scrollbar-thumb:hover { background-color: var(--text-muted); }
 .sidebar-header {
     display: flex;
     justify-content: space-between;
@@ -799,6 +823,12 @@ fieldset > label.option-label.option-missed::before {
     color: var(--success-text);
 }
 .sidebar-list li.answered a:hover { background: var(--success-hover-bg); border-color: var(--success-hover-border); }
+.sidebar-list li.incorrect a {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: var(--error-text);
+}
+.sidebar-list li.incorrect a:hover { background: var(--error-light); border-color: var(--error); }
 
 .sidebar-toggle-btn { display: none; }
 .sidebar-backdrop { display: none; }
@@ -1079,7 +1109,7 @@ fieldset > label.option-label.option-missed::before {
     .matching-container td:first-child { width: auto; font-size: 0.94rem; }
 
     .btn, button { white-space: normal; min-height: 44px; }
-    .check-btn { min-height: 46px; }
+    .check-btn, .clear-btn { min-height: 46px; }
     .check-btn-wrapper { margin-top: 14px; }
     #test-form > .btn { width: 100%; margin-top: 4px; padding: 14px; }
     .result-actions { flex-direction: column; }

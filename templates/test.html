@@ -67,13 +67,18 @@
         .match-radios { display: flex; flex-wrap: wrap; gap: 6px; }
         .match-radios .option-label { margin: 0; }
 
-        /* Блок перевірки відповіді: перенос під кнопку, без виходу за межі картки */
+        /* Блок перевірки відповіді: кнопки в ряд, результат окремим рядком знизу */
         .check-btn-wrapper {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+            flex-wrap: wrap;
+            align-items: center;
             gap: 10px;
             width: 100%;
+        }
+        .check-btn-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         .check-result {
             width: 100%;
@@ -269,7 +274,10 @@
                             {% endif %}
 
                             <div class="check-btn-wrapper">
-                                <button type="button" class="check-btn" data-qid="{{ q.id }}">✓ Перевірити</button>
+                                <div class="check-btn-actions">
+                                    <button type="button" class="check-btn" data-qid="{{ q.id }}">Перевірити</button>
+                                    <button type="button" class="clear-btn" data-qid="{{ q.id }}">Очистити</button>
+                                </div>
                                 <span class="check-result" id="result-{{ q.id }}"></span>
                             </div>
                         </fieldset>
@@ -325,6 +333,7 @@
         );
 
         const correctSet = new Set();
+        const incorrectSet = new Set();
 
         /* ---------- Підсвітка варіантів відповіді ---------- */
         function clearHighlights(block) {
@@ -408,12 +417,30 @@
             const percent = totalQuestions ? Math.round(correctSet.size / totalQuestions * 100) : 0;
             progressBar.style.width = percent + '%';
             progressPercent.textContent = percent + '%';
-            navItems.forEach((li, qid) => li.classList.toggle('answered', correctSet.has(qid)));
+            navItems.forEach((li, qid) => {
+                li.classList.toggle('answered', correctSet.has(qid));
+                li.classList.toggle('incorrect', incorrectSet.has(qid));
+            });
         }
 
         function setCorrect(qid, isCorrect) {
-            if (isCorrect === correctSet.has(qid)) return;
-            isCorrect ? correctSet.add(qid) : correctSet.delete(qid);
+            const wasCorrect = correctSet.has(qid);
+            const wasIncorrect = incorrectSet.has(qid);
+            if (isCorrect === wasCorrect && !isCorrect === wasIncorrect) return;
+            if (isCorrect) {
+                correctSet.add(qid);
+                incorrectSet.delete(qid);
+            } else {
+                correctSet.delete(qid);
+                incorrectSet.add(qid);
+            }
+            updateProgress();
+        }
+
+        function clearCorrectState(qid) {
+            if (!correctSet.has(qid) && !incorrectSet.has(qid)) return;
+            correctSet.delete(qid);
+            incorrectSet.delete(qid);
             updateProgress();
         }
 
@@ -520,10 +547,34 @@
             }
         }
 
+        /* ---------- Очищення відповіді ---------- */
+        function clearQuestion(btn) {
+            const qid = btn.dataset.qid;
+            const block = $('question-' + qid);
+            const resultSpan = $('result-' + qid);
+
+            block.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => {
+                el.checked = false;
+            });
+            block.querySelectorAll('input[type="text"]').forEach(el => {
+                el.value = '';
+            });
+            block.querySelectorAll('select').forEach(el => {
+                el.value = '';
+            });
+
+            clearHighlights(block);
+            showResult(resultSpan, '', '');
+            resultSpan.className = 'check-result';
+            clearCorrectState(qid);
+        }
+
         // Делегування подій: один обробник замість окремого на кожній кнопці
         form.addEventListener('click', (e) => {
-            const btn = e.target.closest('.check-btn');
-            if (btn) checkQuestion(btn);
+            const checkBtn = e.target.closest('.check-btn');
+            if (checkBtn) { checkQuestion(checkBtn); return; }
+            const clearBtn = e.target.closest('.clear-btn');
+            if (clearBtn) clearQuestion(clearBtn);
         });
 
         // Enter у полі вводу — перевіряє питання, а не завершує тест
